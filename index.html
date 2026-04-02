@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>記帳工具</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header>
+    <h1>個人記帳工具</h1>
+    <div id="login-btn"></div>
+  </header>
+
+  <main class="container">
+    <!-- 左邊表單 -->
+    <section id="add-record">
+      <h2>新增帳務紀錄</h2>
+      <form id="record-form">
+        <label>日期：<input type="date" id="date" required></label>
+        <label>類型：
+          <select id="type" required>
+            <option value="收入">收入</option>
+            <option value="支出">支出</option>
+          </select>
+        </label>
+        <label>分類：
+          <select id="category" required></select>
+        </label>
+        <label>支付方式：
+          <select id="payment" required></select>
+        </label>
+        <label>金額：<input type="number" id="amount" required></label>
+        <label>描述：<input type="text" id="description"></label>
+        <button type="submit">新增紀錄</button>
+      </form>
+    </section>
+
+    <!-- 右邊統計 -->
+    <section id="stats">
+      <h2>統計分析</h2>
+      <label for="month-filter">選擇月份：
+        <input type="month" id="month-filter">
+      </label>
+      <canvas id="category-chart" width="400" height="200"></canvas>
+
+      <h3>分類明細表格</h3>
+      <table id="category-table">
+        <thead>
+          <tr>
+            <th>類型</th>
+            <th>分類</th>
+            <th>總金額</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
